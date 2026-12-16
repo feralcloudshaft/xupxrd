@@ -1,0 +1,180 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        background-color: #0D0D0D;
+        color: #FFFFFF;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: #0D0D0D;
+        color: #FFFFFF;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #161616;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #2A2A2A;
+        border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #3A3A3A;
+    }
+}
+
+@layer utilities {
+    .font-tabular {
+        font-variant-numeric: tabular-nums;
+        font-family: 'DM Mono', monospace;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    /* Ticker animation */
+    .ticker-track {
+        display: flex;
+        animation: ticker 30s linear infinite;
+        width: max-content;
+    }
+    .ticker-track:hover {
+        animation-play-state: paused;
+    }
+
+    /* Card glow effects */
+    .card-hover {
+        transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+    }
+    .card-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Shimmer skeleton */
+    .shimmer {
+        background: linear-gradient(90deg, #1E1E1E 25%, #252525 50%, #1E1E1E 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+
+    /* Live pulse dot */
+    .live-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #00C278;
+        box-shadow: 0 0 0 0 rgba(0, 194, 120, 0.4);
+        animation: live-pulse 2s infinite;
+    }
+
+    /* Gradient border glow on featured */
+    .featured-glow:hover {
+        box-shadow: 0 0 0 1px rgba(59, 116, 255, 0.3), 0 8px 32px rgba(59, 116, 255, 0.1);
+    }
+
+    /* Hero grid backdrop, faded toward the edges */
+    .bg-hero-grid {
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 0%, black 25%, transparent 78%);
+        mask-image: radial-gradient(ellipse 85% 80% at 50% 0%, black 25%, transparent 78%);
+    }
+
+    .text-gradient {
+        background: linear-gradient(100deg, #5B8CFF 0%, #3B74FF 45%, #00C278 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Probability bar that sweeps in from the left */
+    .bar-grow {
+        transform-origin: left center;
+        animation: grow-x 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Soft floating glow orbs */
+    .orb {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(80px);
+        pointer-events: none;
+        animation: orb-float 14s ease-in-out infinite;
+    }
+    .orb-delay {
+        animation-delay: -7s;
+    }
+
+    /* Fade ticker edges into the background */
+    .ticker-mask {
+        -webkit-mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
+        mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
+    }
+
+    /* Hero price line draws itself in */
+    .draw-line {
+        stroke-dasharray: 2400;
+        stroke-dashoffset: 2400;
+        animation: draw-line 2.4s ease-out 0.3s forwards;
+    }
+}
+
+@keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@keyframes live-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(0, 194, 120, 0.5); }
+    70%  { box-shadow: 0 0 0 6px rgba(0, 194, 120, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 194, 120, 0); }
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes grow-x {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+@keyframes orb-float {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(30px, -20px); }
+}
+
+@keyframes draw-line {
+    to { stroke-dashoffset: 0; }
+}
